@@ -1,0 +1,26 @@
+node('built-in')
+{
+     stage('ContinuousDownload')
+     {
+         git 'https://github.com/RKYadav1438/maven.git'
+     }
+     stage('ContinuousBuild')
+     {
+         sh 'mvn package'
+     }
+     stage('ContinuousDeployement')
+     {
+         sh 'scp /var/lib/jenkins/workspace/RaviScriptedPipeline/webapp/target/webapp.war ubuntu@172.31.38.252:/var/lib/tomcat10/webapps/testapp.war' //testprivateip
+     }
+     stage('ContinousTesting')
+     {
+         git 'https://github.com/intelliqittrainings/FunctionalTesting.git' //Afterrunning these below testing jar will be available in Jenkins server
+         sh 'java -jar /var/lib/jenkins/workspace/RaviScriptedPipeline/testing.jar' 
+     }
+     stage('ContinuousDelivery')
+     {
+         sh 'scp /var/lib/jenkins/workspace/RaviScriptedPipeline/webapp/target/webapp.war ubuntu@172.31.47.171:/var/lib/tomcat10/webapps/prodapp.war' //prodprivateip
+
+     }
+}
+
