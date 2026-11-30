@@ -1,0 +1,48 @@
+pipeline
+{
+  agent any
+  stages
+   {
+     stage('ContinuousDownload')
+      {
+        steps
+          {
+         git 'https://github.com/RKYadav1438/maven.git'
+          }
+      }
+     stage('ContinuousBuild')
+     {
+        steps
+         {
+         sh 'mvn package'
+         }
+     }
+     stage('ContinuousDeployement')
+     {
+        steps
+         {
+         sh 'scp /var/lib/jenkins/workspace/RaviDeclarativePipeline/webapp/target/webapp.war ubuntu@172.31.38.252:/var/lib/tomcat10/webapps/testapp.war' //testprivateip
+         }
+     }
+     stage('ContinousTesting')
+     {
+        steps
+         {
+         git 'https://github.com/intelliqittrainings/FunctionalTesting.git' //Afterrunning these below testing jar will be available in Jenkins server
+         sh 'java -jar /var/lib/jenkins/workspace/RaviDeclarativePipeline/testing.jar' 
+         }
+     }
+     stage('ContinuousDelivery')
+     {
+        steps
+         {
+         sh 'scp /var/lib/jenkins/workspace/RaviDeclarativePipeline/webapp/target/webapp.war ubuntu@172.31.47.171:/var/lib/tomcat10/webapps/prodapp.war' //prodprivateip
+         }
+
+     }
+  }
+
+}
+
+
+     
