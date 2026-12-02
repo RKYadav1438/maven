@@ -25,36 +25,5 @@ pipeline
                 }
             }
         }
-        stage('deployement_m')
-        {
-            steps
-            {
-                script
-                {
-                    cicd.tomcatdeployement("RaviDeclarativePipelinewithsharedLibrary","172.31.38.252","testapp")
-                }
-            }
-        }
-       stage('testing_m')
-       {
-           steps
-           {
-               script
-               {
-                   cicd.gitdownload2("FunctionalTesting")
-                   cicd.executeseliniun("RaviDeclarativePipelinewithsharedLibrary")
-               }
-           }
-       }
-        stage('delivery_m')
-        {
-            steps
-            {
-                script
-                {
-                    cicd.tomcatdeployement("RaviDeclarativePipelinewithsharedLibrary","172.31.47.171","prodapp")
-                }
-            }
-        }
     }
 }
