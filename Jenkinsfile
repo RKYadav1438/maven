@@ -5,7 +5,7 @@ pipeline
     agent any
     stages
     {
-        stage('download_m')
+        stage('download_L')
         {
             steps
             {
@@ -15,7 +15,7 @@ pipeline
                 }
             }
         }    
-        stage('Build_m')
+        stage('Build_L')
         {
             steps
             {
